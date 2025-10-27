@@ -1,0 +1,103 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "sqlite"; url = env("DATABASE_URL") }
+
+model User {
+  id           String   @id @default(cuid())
+  createdAt    DateTime @default(now())
+  name         String?
+  email        String?
+  image        String?
+  discordId    String?  @unique
+  discordName  String?
+  steamId      String?  @unique
+  truckersmpId String?  @unique
+  role         Role     @default(MEMBER)
+  jobs         Job[]
+  profiles     GameProfile[]
+  applications Application[]
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game        Game
+  startCity   String
+  destination String
+  cargo       String
+  distanceKm  Int
+  drivenKm    Int
+  income      Int
+  damagePct   Float     @default(0)
+  trailerDamagePct Float @default(0)
+  truck       String?
+  trailer     String?
+  startTime   DateTime?
+  endTime     DateTime?
+  proofImage  String?
+  notes       String?
+  status      JobStatus @default(PENDING)
+  externalRef String?
+}
+
+model Convoy {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  game        Game
+  startAt     DateTime
+  startCity   String
+  destination String
+  voiceChannel String?
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id], onDelete: Cascade)
+}
+
+model Webhook {
+  id        String   @id @default(cuid())
+  type      WebhookType
+  url       String
+  createdAt DateTime @default(now())
+  label     String?
+  secret    String?
+  isActive  Boolean  @default(true)
+}
+
+model GameProfile {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform    Platform
+  handle      String
+  displayName String?
+  data        Json?
+  updatedAt   DateTime @updatedAt
+
+  @@unique([platform, handle])
+}
+
+model Application {
+  id           String   @id @default(cuid())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  discordName  String
+  discordId    String?
+  truckersmpId String?
+  region       String?
+  experience   String?
+  availability String?
+  whyJoin      String   @db.Text
+  notes        String?  @db.Text
+  status       AppStatus @default(PENDING)
+}
+
+enum Role { MEMBER MODERATOR ADMIN }
+enum Game { ETS2 ATS }
+enum JobStatus { PENDING APPROVED REJECTED }
+enum WebhookType { DISCORD_CHANNEL GENERIC_RECEIVE }
+enum Platform { TRUCKERSMP STEAM WORLDOFTRUCKS }
+enum AppStatus { PENDING APPROVED REJECTED }

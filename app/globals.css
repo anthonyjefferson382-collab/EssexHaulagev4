@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light dark; --essex-blue:#1f4acc; --essex-red:#e5383b; }
+body { @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100; }
+.container { @apply max-w-5xl mx-auto px-4; }
+.card { @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 shadow-sm; }
+.btn { @apply inline-flex items-center gap-2 rounded-lg px-3 py-1.5 border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800; }
+.btn-primary { @apply text-white; border-color: var(--essex-blue); background: var(--essex-blue); }
+.input { @apply w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2; }
+.label { @apply block text-sm mb-1 text-gray-600 dark:text-gray-300; }
+.table { @apply w-full text-sm; }
+.table th, .table td { @apply px-3 py-2 border-b border-gray-200 dark:border-gray-800; }
+.badge { @apply inline-flex items-center px-2 py-0.5 rounded text-xs bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700; }
+.status-pending { @apply bg-yellow-100 dark:bg-yellow-900/30 border-yellow-300 dark:border-yellow-700 text-yellow-800 dark:text-yellow-200; }
+.status-approved { @apply bg-green-100 dark:bg-green-900/30 border-green-300 dark:border-green-700 text-green-800 dark:text-green-200; }
+.status-rejected { @apply bg-red-100 dark:bg-red-900/30 border-red-300 dark:border-red-700 text-red-800 dark:text-red-200; }
+.brand { @apply font-bold text-lg; }
+.link { @apply underline decoration-dotted; }
